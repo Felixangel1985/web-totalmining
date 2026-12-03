@@ -17,3 +17,10 @@ cd /var/www/totalmining && git pull
 
 - La web de prueba lleva `noindex` (en `index.html` y en la cabecera del servidor). Quitarlo al pasar al dominio definitivo.
 - El formulario de contacto abre el correo del visitante con el mensaje dirigido a info@invtotalmining.com, porque la web es estática.
+
+## Idiomas (español / inglés)
+
+- El texto en español se edita en `src/index.html`.
+- La traducción al inglés está en `i18n/en.json` como pares `[texto en español, texto en inglés]`.
+- Los textos del formulario y del mapa están en `public/js/web.js` (objeto `TXT`).
+- Después de cambiar algo, ejecutar `python3 tools/build.py`. Genera `public/index.html` (ES) y `public/en/index.html` (EN) y avisa si algún texto del JSON ya no existe en el original.

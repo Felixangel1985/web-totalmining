@@ -2,6 +2,29 @@
   'use strict';
 
   var CORREO = 'inversionestotalmining@gmail.com';
+  var IDIOMA = document.documentElement.lang === 'en' ? 'en' : 'es';
+  var TXT = {
+    es: {
+      abrir: 'Abrir menú', cerrar: 'Cerrar menú', aprox: 'Ubicación aproximada',
+      zonas: ['Exploración de oro: Nacupay y Belén', 'Prospección de oro en las cercanías de Upata',
+        'Exploración de diamante: Bermúdez–Natal y La Ceniza. Exploración de oro: Sipao',
+        'Exploración de coltán y otros minerales', 'Exploración de oro y otros minerales en los ríos Chirgua y Pao'],
+      revisar: 'Revise los campos marcados: necesitamos su nombre, un correo válido y una breve descripción del proyecto.',
+      enviando: 'Enviando…', enviar: 'Enviar consulta', asunto: 'Consulta web ITM: ',
+      ok: 'Gracias. Hemos recibido su consulta y le responderemos a la mayor brevedad.',
+      fallo: 'No pudimos enviar el formulario en este momento. Puede <a href="{m}">enviarlo por correo</a> o <a href="https://wa.me/584123050651" target="_blank" rel="noopener">escribirnos por WhatsApp</a>.'
+    },
+    en: {
+      abrir: 'Open menu', cerrar: 'Close menu', aprox: 'Approximate location',
+      zonas: ['Gold exploration: Nacupay and Belén', 'Gold prospecting near Upata',
+        'Diamond exploration: Bermúdez–Natal and La Ceniza. Gold exploration: Sipao',
+        'Coltan and other minerals exploration', 'Gold and other minerals exploration on the Chirgua and Pao rivers'],
+      revisar: 'Please check the highlighted fields: we need your name, a valid email and a short description of the project.',
+      enviando: 'Sending…', enviar: 'Send enquiry', asunto: 'ITM website enquiry: ',
+      ok: 'Thank you. We have received your enquiry and will get back to you shortly.',
+      fallo: 'We could not send the form right now. You can <a href="{m}">send it by email</a> or <a href="https://wa.me/584123050651" target="_blank" rel="noopener">message us on WhatsApp</a>.'
+    }
+  }[IDIOMA];
 
   // Cabecera: sombra al bajar
   var cab = document.querySelector('.cab');
@@ -12,22 +35,22 @@
   // Menú móvil
   var btn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
-  function cerrar() { menu.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Abrir menú'); }
+  function cerrar() { menu.classList.remove('abierto'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', TXT.abrir); }
   btn.addEventListener('click', function () {
     var abierto = menu.classList.toggle('abierto');
     btn.setAttribute('aria-expanded', String(abierto));
-    btn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+    btn.setAttribute('aria-label', abierto ? TXT.cerrar : TXT.abrir);
   });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', cerrar); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrar(); } });
 
   // Mapa de proyectos (ubicaciones aproximadas, a nivel de municipio)
   var zonas = [
-    { n: 'El Callao, Bolívar', c: [7.35, -61.82], t: 'Exploración de oro: Nacupay y Belén', k: '#c98a00' },
-    { n: 'Piar (Upata), Bolívar', c: [8.01, -62.40], t: 'Prospección de oro en las cercanías de Upata', k: '#c98a00' },
-    { n: 'Cedeño (Guaniamo), Bolívar', c: [6.55, -65.90], t: 'Exploración de diamante: Bermúdez–Natal y La Ceniza. Exploración de oro: Sipao', k: '#2f5d8f' },
-    { n: 'Cedeño (Villacoa), Bolívar', c: [6.45, -67.00], t: 'Exploración de coltán y otros minerales', k: '#6a4795' },
-    { n: 'Cojedes', c: [9.55, -68.35], t: 'Exploración de oro y otros minerales en los ríos Chirgua y Pao', k: '#55663f' }
+    { n: 'El Callao, Bolívar', c: [7.35, -61.82], t: 0, k: '#c98a00' },
+    { n: 'Piar (Upata), Bolívar', c: [8.01, -62.40], t: 1, k: '#c98a00' },
+    { n: 'Cedeño (Guaniamo), Bolívar', c: [6.55, -65.90], t: 2, k: '#2f5d8f' },
+    { n: 'Cedeño (Villacoa), Bolívar', c: [6.45, -67.00], t: 3, k: '#6a4795' },
+    { n: 'Cojedes', c: [9.55, -68.35], t: 4, k: '#55663f' }
   ];
   function iniciarMapa() {
     var el = document.getElementById('mapa');
@@ -41,7 +64,7 @@
     zonas.forEach(function (z) {
       var m = L.circleMarker(z.c, { radius: 11, color: '#fff', weight: 2, fillColor: z.k, fillOpacity: .95 })
         .addTo(mapa)
-        .bindPopup('<b>' + z.n + '</b><br>' + z.t + '<br><small>Ubicación aproximada</small>');
+        .bindPopup('<b>' + z.n + '</b><br>' + TXT.zonas[z.t] + '<br><small>' + TXT.aprox + '</small>');
       grupo.push(m);
     });
     mapa.fitBounds(L.featureGroup(grupo).getBounds().pad(0.25));
@@ -71,7 +94,7 @@
     e.preventDefault();
     var malos = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (c) { return !validar(c); });
     if (malos.length) {
-      aviso('Revise los campos marcados: necesitamos su nombre, un correo válido y una breve descripción del proyecto.', 'error');
+      aviso(TXT.revisar, 'error');
       malos[0].focus();
       return;
     }
@@ -81,13 +104,13 @@
       email: form.correo.value.trim(),
       telefono: form.telefono.value.trim(),
       mensaje: form.mensaje.value.trim(),
-      _subject: 'Consulta web ITM: ' + (form.empresa.value.trim() || form.nombre.value.trim()),
+      _subject: TXT.asunto + (form.empresa.value.trim() || form.nombre.value.trim()),
       _template: 'table',
       _captcha: 'false',
       _honey: form._honey.value
     };
     boton.disabled = true;
-    boton.textContent = 'Enviando…';
+    boton.textContent = TXT.enviando;
     fetch('https://formsubmit.co/ajax/' + CORREO, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -95,15 +118,15 @@
     }).then(function (r) { return r.json(); }).then(function (r) {
       if (String(r.success) === 'true') {
         form.reset();
-        aviso('Gracias. Hemos recibido su consulta y le responderemos a la mayor brevedad.', 'ok');
+        aviso(TXT.ok, 'ok');
       } else { throw new Error(r.message || 'error'); }
     }).catch(function () {
       var cuerpo = d.mensaje + '\n\n--\n' + d.nombre + (d.empresa ? ' · ' + d.empresa : '') + '\n' + d.email + (d.telefono ? '\n' + d.telefono : '');
       var mailto = 'mailto:' + CORREO + '?subject=' + encodeURIComponent(d._subject) + '&body=' + encodeURIComponent(cuerpo);
-      aviso('No pudimos enviar el formulario en este momento. Puede <a href="' + mailto + '">enviarlo por correo</a> o <a href="https://wa.me/584123050651" target="_blank" rel="noopener">escribirnos por WhatsApp</a>.', 'error');
+      aviso(TXT.fallo.replace('{m}', mailto), 'error');
     }).then(function () {
       boton.disabled = false;
-      boton.textContent = 'Enviar consulta';
+      boton.textContent = TXT.enviar;
     });
   });
 
