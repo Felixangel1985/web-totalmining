@@ -1,0 +1,17 @@
+# web: totalmining (estatica) - Inversiones Total Mining C.A.
+totalmining.faolab.es {
+	root * /var/www/totalmining/public
+	file_server
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+		# Web de prueba: que no la indexen buscadores
+		X-Robots-Tag "noindex, nofollow, noarchive"
+	}
+	log {
+		output file /var/log/caddy/totalmining.log
+	}
+}
