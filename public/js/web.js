@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // Servicios: la misma lista se muestra en ITM Venezuela y en ITM España
+  // Servicios de ITM Venezuela (se insertan desde la plantilla)
   var tpl = document.getElementById('servicios');
   document.querySelectorAll('[data-plantilla="servicios"]').forEach(function (hueco) {
     var copia = tpl.content.cloneNode(true);
@@ -45,17 +45,8 @@
   });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', cerrarMenu); });
 
-  // Botón de WhatsApp (Venezuela / España)
-  var wa = document.querySelector('.wa-boton');
-  var waLista = document.getElementById('wa-lista');
-  wa.addEventListener('click', function (e) {
-    e.stopPropagation();
-    waLista.hidden = !waLista.hidden;
-    wa.setAttribute('aria-expanded', String(!waLista.hidden));
-  });
-  document.addEventListener('click', function () { waLista.hidden = true; wa.setAttribute('aria-expanded', 'false'); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { waLista.hidden = true; wa.setAttribute('aria-expanded', 'false'); cerrarMenu(); }
+    if (e.key === 'Escape') { cerrarMenu(); }
   });
 
   // Tarjetas que giran: en pantallas táctiles se giran con un toque
