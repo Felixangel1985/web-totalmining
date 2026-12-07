@@ -224,3 +224,12 @@ p{margin:0 0 1em}
   .idiomas{align-self:flex-start;margin:16px 0 0}
   .menu .idiomas a{padding:10px 16px;border-bottom:0}
 }
+
+/* Proyectos con mapa en imagen */
+.proy-dos{grid-template-columns:1fr;gap:36px}
+.mapa-img{margin:0;border:1px solid var(--linea);border-radius:var(--radio);overflow:hidden;background:#fff}
+.mapa-img img{width:100%;height:auto}
+.proy-lista{display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px}
+.proy-lista li:first-child{padding-top:16px}
+@media (max-width:900px){.proy-lista{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.proy-lista{grid-template-columns:1fr}}

@@ -5,20 +5,14 @@
   var IDIOMA = document.documentElement.lang === 'en' ? 'en' : 'es';
   var TXT = {
     es: {
-      abrir: 'Abrir menú', cerrar: 'Cerrar menú', aprox: 'Ubicación aproximada',
-      zonas: ['Exploración de oro: Nacupay y Belén', 'Prospección de oro en las cercanías de Upata',
-        'Exploración de diamante: Bermúdez–Natal y La Ceniza. Exploración de oro: Sipao',
-        'Exploración de coltán y otros minerales', 'Exploración de oro y otros minerales en los ríos Chirgua y Pao'],
+      abrir: 'Abrir menú', cerrar: 'Cerrar menú',
       revisar: 'Revise los campos marcados: necesitamos su nombre, un correo válido y una breve descripción del proyecto.',
       enviando: 'Enviando…', enviar: 'Enviar consulta', asunto: 'Consulta web ITM: ',
       ok: 'Gracias. Hemos recibido su consulta y le responderemos a la mayor brevedad.',
       fallo: 'No pudimos enviar el formulario en este momento. Puede <a href="{m}">enviarlo por correo</a> o <a href="https://wa.me/584123050651" target="_blank" rel="noopener">escribirnos por WhatsApp</a>.'
     },
     en: {
-      abrir: 'Open menu', cerrar: 'Close menu', aprox: 'Approximate location',
-      zonas: ['Gold exploration: Nacupay and Belén', 'Gold prospecting near Upata',
-        'Diamond exploration: Bermúdez–Natal and La Ceniza. Gold exploration: Sipao',
-        'Coltan and other minerals exploration', 'Gold and other minerals exploration on the Chirgua and Pao rivers'],
+      abrir: 'Open menu', cerrar: 'Close menu',
       revisar: 'Please check the highlighted fields: we need your name, a valid email and a short description of the project.',
       enviando: 'Sending…', enviar: 'Send enquiry', asunto: 'ITM website enquiry: ',
       ok: 'Thank you. We have received your enquiry and will get back to you shortly.',
@@ -43,33 +37,6 @@
   });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', cerrar); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { cerrar(); } });
-
-  // Mapa de proyectos (ubicaciones aproximadas, a nivel de municipio)
-  var zonas = [
-    { n: 'El Callao, Bolívar', c: [7.35, -61.82], t: 0, k: '#c98a00' },
-    { n: 'Piar (Upata), Bolívar', c: [8.01, -62.40], t: 1, k: '#c98a00' },
-    { n: 'Cedeño (Guaniamo), Bolívar', c: [6.55, -65.90], t: 2, k: '#2f5d8f' },
-    { n: 'Cedeño (Villacoa), Bolívar', c: [6.45, -67.00], t: 3, k: '#6a4795' },
-    { n: 'Cojedes', c: [9.55, -68.35], t: 4, k: '#55663f' }
-  ];
-  function iniciarMapa() {
-    var el = document.getElementById('mapa');
-    if (!el || !window.L) { return; }
-    var mapa = L.map(el, { scrollWheelZoom: false, attributionControl: true }).setView([7.6, -65], 6);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      maxZoom: 12, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-    }).addTo(mapa);
-    var grupo = [];
-    zonas.forEach(function (z) {
-      var m = L.circleMarker(z.c, { radius: 11, color: '#fff', weight: 2, fillColor: z.k, fillOpacity: .95 })
-        .addTo(mapa)
-        .bindPopup('<b>' + z.n + '</b><br>' + TXT.zonas[z.t] + '<br><small>' + TXT.aprox + '</small>');
-      grupo.push(m);
-    });
-    mapa.fitBounds(L.featureGroup(grupo).getBounds().pad(0.25));
-  }
-  if (window.L) { iniciarMapa(); } else { window.addEventListener('load', iniciarMapa); }
 
   // Formulario: envío real por FormSubmit; si falla, se ofrece correo o WhatsApp
   var form = document.getElementById('form-contacto');
