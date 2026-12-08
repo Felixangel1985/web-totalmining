@@ -24,3 +24,8 @@ cd /var/www/totalmining && git pull
 - La traducción al inglés está en `i18n/en.json` como pares `[texto en español, texto en inglés]`.
 - Los textos del formulario y del mapa están en `public/js/web.js` (objeto `TXT`).
 - Después de cambiar algo, ejecutar `python3 tools/build.py`. Genera `public/index.html` (ES) y `public/en/index.html` (EN) y avisa si algún texto del JSON ya no existe en el original.
+
+## Publicación
+
+- Vista previa: totalmining.faolab.es (Caddy, `sitio.caddy`). El encabezado `X-Robots-Tag: noindex` de Caddy evita que Google la indexe.
+- Web definitiva: Netlify, plan gratis, conectado a este repositorio. `netlify.toml` publica `public/`. Cada push a `main` se publica solo.

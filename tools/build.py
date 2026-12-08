@@ -12,7 +12,7 @@ src = (RAIZ / 'src/index.html').read_text(encoding='utf-8')
 idiomas = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((RAIZ / 'i18n').glob('*.json'))]
 todos = [{'lang': 'es', 'dir': '', 'nombre': 'ES', 'titulo': 'Español'}] + [
     dict(i, nombre=i['lang'].upper(), titulo={'en': 'English'}.get(i['lang'], i['lang'])) for i in idiomas]
-URL = 'https://totalmining.faolab.es/'
+URL = 'https://www.invtotalmining.com/'
 
 def ruta(i):
     return i['dir'] + '/' if i['dir'] else ''
