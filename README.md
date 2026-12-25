@@ -15,8 +15,9 @@ cd /var/www/totalmining && git pull
 
 ## Notas
 
-- La web de prueba lleva `noindex` (en `index.html` y en la cabecera del servidor). Quitarlo al pasar al dominio definitivo.
-- El formulario de contacto abre el correo del visitante con el mensaje dirigido a info@invtotalmining.com, porque la web es estática.
+- La web de prueba lleva `noindex` solo en la cabecera del servidor (`sitio.caddy`). La definitiva no lo lleva.
+- El formulario de contacto envía por FormSubmit a inversionestotalmining@gmail.com. Si falla, ofrece correo o WhatsApp.
+- `tools/build.py` genera también `sitemap.xml` y `robots.txt` con el dominio definitivo.
 
 ## Idiomas (español / inglés)
 
